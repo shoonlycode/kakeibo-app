@@ -97,6 +97,8 @@ export function toRow({ largeCategory, middleCategory, content, amount }: Input)
       if (/税/.test(content)) return "税金";
       return "サブスク費";
   }
+  // 項目がついていないプラスの明細（ポイント・返金など）は、表では「その他（収入）」に入れている
+  if (amount > 0) return "その他（収入）";
   return UNCLASSIFIED;
 }
 

@@ -17,6 +17,10 @@ test("★中項目を表の行に変換する", () => {
   assert.equal(toRow({ ...base, middleCategory: "★交通費", content: "PASMOチャージ" }), "交通費");
   assert.equal(toRow({ ...base, middleCategory: "未分類" }), "未分類");
   assert.equal(
+    toRow({ largeCategory: "未分類", middleCategory: "未分類", content: "GOOGLE ONE", amount: 440 }),
+    "その他（収入）",
+  );
+  assert.equal(
     toRow({ largeCategory: "収入", middleCategory: "給与", content: "給与", amount: 250000 }),
     "手取り",
   );
